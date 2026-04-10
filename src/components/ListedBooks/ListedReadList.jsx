@@ -1,0 +1,43 @@
+import React, { useContext, useEffect, useState } from 'react';
+import { BookContext } from '../../Context/BookProvider';
+import BookCard from '../ui/BookCard';
+
+const ListedReadList = ({sortingType}) => {
+
+    const { readList, wishList } = useContext(BookContext);
+    console.log("Book context", readList, wishList);
+
+    const [filteredReadList, setFilteredReadList] = useState(readList)
+
+    useEffect(()=>{
+        if(sortingType){
+        if(sortingType ==="pages"){
+            const storeData = [...readList].sort((a,b)=> a.totalPages - b.totalPages);
+            setFilteredReadList(storeData)
+        }else if(sortingType === "rating"){
+            const storeData = [...readList].sort((a,b)=> a.rating - b.rating);
+            setFilteredReadList(storeData)
+            }
+    }
+},[sortingType, readList])
+
+    if(filteredReadList.length === 0){
+        return (
+        <div className='h-[50vh] flex items-center justify-center bg-gray-100'>
+            <h2 className='font-bold text-3xl'>No read list data found</h2>
+        </div>
+        )
+    }
+    return (
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+            {
+                filteredReadList.map((book, ind) =>(
+                    <BookCard key={ind} book={book}></BookCard>
+                ))
+            }
+        </div>
+    );
+
+};
+
+export default ListedReadList;
