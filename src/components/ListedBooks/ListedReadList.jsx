@@ -13,13 +13,14 @@ const ListedReadList = ({sortingType}) => {
         if(sortingType){
         if(sortingType ==="pages"){
             const storeData = [...readList].sort((a,b)=> a.totalPages - b.totalPages);
-            setFilteredReadList(storeData)
+            setFilteredReadList(storeData);
+
         }else if(sortingType === "rating"){
             const storeData = [...readList].sort((a,b)=> a.rating - b.rating);
             setFilteredReadList(storeData)
-            }
+        }
     }
-},[sortingType, readList])
+},[sortingType, readList]);
 
     if(filteredReadList.length === 0){
         return (
